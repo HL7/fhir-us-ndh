@@ -91,8 +91,8 @@ WARNING: Endpoint/IheEndpoint: Endpoint.extension[1].extension[0].value.ofType(c
 # This IG is bound to US-Core 6.1
 The ImplementationGuide uses package hl7.fhir.us.core#6.1.0 released on 2023-06-30, but the most recent appropriate version is 9.0.0. This reference is getting old and the more recent version should be considered
 
-# Added 2026-11-09: extensions pack held at 5.3.0. 5.4.0 adds the artifact-topic SearchParameter (base includes Group), whose description links to StructureDefinition-artifact-topic.html relative to the extensions pack, producing a broken link on the ndh-Group page. Reported: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Extensions.205.2E4.2E0.20artifact-topic.3A.20relative.20link.20breaks/with/638884440
-The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0 released on 2026-05-16, but the most recent appropriate version is 5.4.0. This reference is getting old and the more recent version should be considered
+# Added 2026-11-09: extensions pack held at 5.3.0. 5.4.0 adds the artifact-topic SearchParameter (base includes Group), whose description links to StructureDefinition-artifact-topic.html relative to the extensions pack, producing a broken link on the ndh-Group page. Reported: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Extensions.205.2E4.2E0.20artifact-topic.3A.20relative.20link.20breaks/with/638884440 --> https://jira.hl7.org/browse/FHIR-60044
+The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0 released on 2026-05-16, but the most recent appropriate version is 5.4.1. This reference is getting old and the more recent version should be considered
 
 # understood the these valueset are too large to expand
 Binding http://hl7.org/fhir/ValueSet/mimetypes|4.0.1 could not be expanded
@@ -198,3 +198,9 @@ INFORMATION: Organization/SocialServiceHousingNetwork: Organization.identifier[1
 INFORMATION: Practitioner/JoeSmith: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
 INFORMATION: Practitioner/PractitionerOneWithNetwork1AndNetwork2: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
 INFORMATION: Practitioner/PractitionerTwoWithNetwork1LeftAfterSixMonths: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
+
+# the plannet folder contains scripts that can be used to verify that the plannet FML work as expected. They are documented in the README.md in that folder
+WARNING: ImplementationGuide: The IG's repository has 23 scripts or programs in sub-folders: plannet/download-examples.ps1, plannet/download-examples.py, plannet/download-examples.sh, plannet/download-validator.bat, plannet/download-validator.ps1, plannet/download-validator.sh, plannet/empty-outputs.bat, plannet/empty-outputs.ps1, plannet/empty-outputs.sh, plannet/fetch-plannet-from-fhir.bat, .... The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+
+# This is an example of a transaction just updating the Location, expecting the Hospital is available
+INFORMATION: Bundle/location-bundle: Bundle.entry[0].resource/*Location/HospLoc1*/.managingOrganization: The URL 'Organization/Hospital' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
