@@ -12,8 +12,8 @@ RuleSet:       CapabilityCommon
 * contact[0].telecom[0].value  = "http://hl7.org/Special/committees/pafm"
 * kind                = #requirements
 * fhirVersion         = #4.0.1
-* format[+]           = #xml
-* format[+]           = #json
+* format[+]           = #application/fhir+xml
+* format[+]           = #application/fhir+json
 * meta.profile = "http://hl7.org/fhir/StructureDefinition/CapabilityStatement"
 
 
