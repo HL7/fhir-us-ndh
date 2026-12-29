@@ -31,6 +31,5 @@ Usage: #example
 * location[1] = Reference(PharmLoc2)
 * code[0] = $OrganizationAffiliationRoleCS#pharmacy "Pharmacy"
 //* code[+] = $NdhOrganizationAffiliationRoleForHieCS#HieInitiator "HIE Initiator"
-* specialty = $NUCCProviderTaxonomy#3336C0003X "Community/Retail Pharmacy"
-* specialty[0].coding[0].version = "26.1"
+* specialty = $NUCCProviderTaxonomyVer#3336C0003X "Community/Retail Pharmacy"
 * extension[verification-status].valueCodeableConcept = NdhVerificationStatusCS#incomplete

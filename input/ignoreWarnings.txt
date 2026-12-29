@@ -94,11 +94,6 @@ The ImplementationGuide uses package hl7.fhir.us.core#6.1.0 released on 2023-06-
 # Added 2026-11-09: extensions pack held at 5.3.0. 5.4.0 adds the artifact-topic SearchParameter (base includes Group), whose description links to StructureDefinition-artifact-topic.html relative to the extensions pack, producing a broken link on the ndh-Group page. Reported: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/Extensions.205.2E4.2E0.20artifact-topic.3A.20relative.20link.20breaks/with/638884440 --> https://jira.hl7.org/browse/FHIR-60044
 The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0 released on 2026-05-16, but the most recent appropriate version is 5.4.1. This reference is getting old and the more recent version should be considered
 
-# understood the these valueset are too large to expand
-Binding http://hl7.org/fhir/ValueSet/mimetypes|4.0.1 could not be expanded
-# condition-code expansion exceeds the terminology-server size limit; the numeric limit varies.
-WARNING: ValueSet.where(id = 'HealthcareServiceEligibilityCodeVS'): Unable to expand included value set 'http://hl7.org/fhir/ValueSet/condition-code': The value set 'http://hl7.org/fhir/ValueSet/condition-code|4.0.1' expansion has too many codes to produce%
-
 # This has been checked, can't use canonical in sushi
 INFORMATION: Parameters/parameters-snomed-us: Parameters.parameter[0]: The parameter 'system-version' has the same name as a parameter for at least one operation in the core specification. In the base specification, the parameter has a type of canonical, but this parameter instead has a value of type string. Check that this is correct
 
@@ -108,13 +103,12 @@ None of the codings provided are in the value set 'Practice Setting Code Value S
 # defined example valueSet/CodeSystem to make the examples more understandable
 INFORMATION: CodeSystem/ndh-example-rating-type: CodeSystem: Most code systems defined in HL7 IGs will need to move to THO later during the process. Consider giving this code system a THO URL now (See https://confluence.hl7.org/display/TSMG/Terminology+Play+Book, and/or talk to TSMG)
 WARNING: CodeSystem/ndh-example-rating-type: CodeSystem.concept[0]: HL7 Defined CodeSystems should ensure that every concept has a definition
-INFORMATION: Organization/ExampleHospitalRating: Organization.extension[0].extension[0].value.ofType(CodeableConcept): Reference to experimental CodeSystem http://hl7.org/fhir/us/ndh/CodeSystem/ndh-example-rating-type|2.0.0-ballot
 
 # understood draft codesystem in FHIR R4
-Reference to draft CodeSystem http://hl7.org/fhir/organization-role|4.0.1 from active ValueSet http://hl7.org/fhir/us/ndh/ValueSet/OrganizationAffiliationRoleVS|2.0.0-ballot
+Reference to draft CodeSystem http://hl7.org/fhir/organization-role|4.0.1 from active ValueSet http://hl7.org/fhir/us/ndh/ValueSet/OrganizationAffiliationRoleVS%
 
 # Unavoidable duplicate element ids: PlantUML gives the entities and links in every generated SVG the same sequential ids (ent0001, ent0002, lnk7, lnk8 and so on), so pages that include more than one PlantUML diagram (ndapi-use-cases, ndapi-examples, resourceRelationship) repeat those ids. The ids are not link targets.
-The html source has duplicate element ids: ent0001,%
+The html source has duplicate element ids:%
 
 # The defaultMetaLastUpdated rule in each Plan-Net to NDH map tests the source (where meta.lastUpdated.empty()) and sets the NDH meta.lastUpdated to the transformation time with evaluate(vMetaSrc, now()). The source statement is a condition only, so it does not assign its own variable.
 INFORMATION: StructureMap/PlanNetToNdhEndpointSM: StructureMap.group[0].rule[15].rule[1].source[0]: The source statement doesn't assign a variable to the source - check that this is what is intended
@@ -174,33 +168,44 @@ WARNING: StructureMap/PlanNetToNdhPractitionerSM: StructureMap.group[0].rule[11]
 WARNING: StructureMap/PlanNetToNdhPractitionerSM: StructureMap.group[0].rule[12].rule[0].source[0].element[0]: The target path vQualificationSrc.extension refers to the path Practitioner.qualification.extension which could be a reference to multiple elements (Practitioner.qualification.extension, Practitioner.qualification.extension:practitioner-qualification). No further checking can be performed
 
 # These local identifiers are permitted by open slicing and are not intended to match a named slice.
-INFORMATION: Organization/BlueCrossBlueShield-CT-ORG: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/BlueCrossBlueShield-CT-PPO: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/BlueCrossBlueShield-CT-PPO: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Hospital: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Network1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Network1: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Network2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Network2: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/NetworkGen1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/NetworkGen2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrgHousingAssistanceHubManagement: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrgManageNetwork: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrgOneWithNetwork1AndNetwork2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Organization-Social-Hope-CBO: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/Organization-Social-Towson-Food: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrganizationGen1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrganizationGen2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrganizationStateMedicaidAgencyAlabama: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/OrganizationWelcomeHome: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/SocialServiceHousingNetwork: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Organization/SocialServiceHousingNetwork: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Practitioner/JoeSmith: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Practitioner/PractitionerOneWithNetwork1AndNetwork2: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
-INFORMATION: Practitioner/PractitionerTwoWithNetwork1LeftAfterSixMonths: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner|2.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Organization/BlueCrossBlueShield-CT-ORG: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/BlueCrossBlueShield-CT-PPO: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/BlueCrossBlueShield-CT-PPO: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/Hospital: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/Network1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/Network1: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/Network2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/Network2: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/NetworkGen1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/NetworkGen2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/OrgHousingAssistanceHubManagement: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrgManageNetwork: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrgOneWithNetwork1AndNetwork2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/Organization-Social-Hope-CBO: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/Organization-Social-Towson-Food: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrganizationGen1: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrganizationGen2: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrganizationStateMedicaidAgencyAlabama: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/OrganizationWelcomeHome: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Organization%
+INFORMATION: Organization/SocialServiceHousingNetwork: Organization.identifier[0]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Organization/SocialServiceHousingNetwork: Organization.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Network%
+INFORMATION: Practitioner/JoeSmith: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner%
+INFORMATION: Practitioner/PractitionerOneWithNetwork1AndNetwork2: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner%
+INFORMATION: Practitioner/PractitionerTwoWithNetwork1LeftAfterSixMonths: Practitioner.identifier[1]: This element does not match any known slice defined in the profile http://hl7.org/fhir/us/ndh/StructureDefinition/ndh-Practitioner%
 
 # the plannet folder contains scripts that can be used to verify that the plannet FML work as expected. They are documented in the README.md in that folder
 WARNING: ImplementationGuide: The IG's repository has 23 scripts or programs in sub-folders: plannet/download-examples.ps1, plannet/download-examples.py, plannet/download-examples.sh, plannet/download-validator.bat, plannet/download-validator.ps1, plannet/download-validator.sh, plannet/empty-outputs.bat, plannet/empty-outputs.ps1, plannet/empty-outputs.sh, plannet/fetch-plannet-from-fhir.bat, .... The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
 
 # This is an example of a transaction just updating the Location, expecting the Hospital is available
 INFORMATION: Bundle/location-bundle: Bundle.entry[0].resource/*Location/HospLoc1*/.managingOrganization: The URL 'Organization/Hospital' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+
+# understood SpecialtyAndDegreeLicenseCertificateVS is very big valueSet
+The value set expansion is too large, and only a subset has been displayed
+
+# mimetypes is now very big 
+Binding http://hl7.org/fhir/ValueSet/mimetypes|4.0.1 could not be expanded
+
+# understood these are draft in R4 
+The extension http://hl7.org/fhir/StructureDefinition/location-boundary-geojson|4.0.1 is a draft resource
+The extension http://hl7.org/fhir/StructureDefinition/organization-period|4.0.1 is a draft resource
+The extension http://hl7.org/fhir/StructureDefinition/geolocation|4.0.1 is a draft resource
