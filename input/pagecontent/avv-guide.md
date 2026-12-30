@@ -36,7 +36,7 @@ PractitionerRole | Attest/Create | Attest/Create | Attest/Create | |
 - Organizations Create Location Resources where they provide Healthcare Services.
 - Organizations May create Endpoint Resources
 - Organizations Create Organization Resources, OrganizationAffiliation Resources
-- Organization May create Nework Resource for Social service
+- Organization May create Network Resource for Social service
 - HIE/HIO Create Endpoint Resources
 - Payer Create InsurancePlans Resources, Network Resources
 - Practitioners Create Practitioner Resources, HealthcareService Resources
@@ -53,6 +53,6 @@ Each Directory Resource instance includes a verification element that indicates 
 
 - Verified Incomplete:  An incomplete verified resource instance refers to information that has not yet been verified, is currently being verified but not yet completed, or the verification has expired and needs to be reverified. 
 
-- Verify Not Requried: Resource instances with a "not required" status are not required to be verified, but have been attested. They also have a verification resource instance associated with them, which indicates that no further verification or mutual attestation is needed.
+- Verify Not Required: Resource instances with a "not required" status are not required to be verified, but have been attested. They also have a verification resource instance associated with them, which indicates that no further verification or mutual attestation is needed.
 
 {% include markdown-link-references.md %}
