@@ -12,7 +12,7 @@ Usage: #example
 * healthcareService = Reference(HansSoloService)
 * extension[network].valueReference = Reference(BlueCrossBlueShield-CT-PPO)
 * location[+] = Reference(HansSoloClinic)
-* specialty[0] =  $NUCCProviderTaxonomy|26.1#207R00000X "Internal Medicine Physician"
+* specialty[0] =  $NUCCProviderTaxonomyVer#207R00000X "Internal Medicine Physician"
 //* organization = Reference(BurrClinic)
 * practitioner = Reference(HansSolo)
 * telecom[0].system = #phone
@@ -34,8 +34,7 @@ Usage: #example
 * active = true
 * extension[deliverymethod].extension[deliveryMethodtype].valueCodeableConcept = $DeliveryMethodCS#physical
 * category = $NdhHealthcareServiceTypeCS#outpat 
-* specialty = $NUCCProviderTaxonomy#207Q00000X "Family Medicine Physician"
-* specialty[0].coding[0].version = "26.1"
+* specialty = $NUCCProviderTaxonomyVer#207Q00000X "Family Medicine Physician"
 * location[0] = Reference(HansSoloClinic) 
 * extension[fundingSource].extension[fundingOrganization].valueReference = Reference(HamiltonClinic)
 * extension[fundingSource].extension[fundingSource].valueString = "Private"
@@ -88,7 +87,7 @@ Usage: #example
 * healthcareService = Reference(BurrClinicServices)
 * extension[network].valueReference = Reference(AcmeofCTStdNet)
 * location[0] = Reference(HospLoc2)
-* specialty[0] =  $NUCCProviderTaxonomy|26.1#207R00000X "Internal Medicine Physician"
+* specialty[0] =  $NUCCProviderTaxonomyVer#207R00000X "Internal Medicine Physician"
 * organization = Reference(BurrClinic)
 * practitioner = Reference(HansSolo)
 * telecom[0].system = #phone

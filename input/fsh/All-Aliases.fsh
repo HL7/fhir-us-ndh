@@ -27,7 +27,12 @@ Alias:   $HL7PractitionerRoleCS = http://terminology.hl7.org/CodeSystem/practiti
 Alias:   $HL7OrganizationRoleCS = http://hl7.org/fhir/organization-role
 
 Alias:  $NUCCProviderTaxonomy = http://nucc.org/provider-taxonomy
-Alias:  $NUCCProviderTaxonomyCS = http://terminology.hl7.org/CodeSystem/v3-nuccProviderCodes
+Alias:  $NUCCProviderTaxonomyVer = http://nucc.org/provider-taxonomy|26.1  
+//Alias:  $NUCCProviderTaxonomyCS = http://terminology.hl7.org/CodeSystem/v3-nuccProviderCodes
+//Alias: $HealthcareProviderTaxonomyVS = http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.1066 // Note that VSAC valueSet forces system version 23.1; but tx server doesn't seem to know about this version.
+//Alias: $HealthcareProviderTaxonomyVS = HealthcareProviderTaxonomyVS
+// HealthcareIndividualTaxonomyVS  // is the same as ProviderTaxonomyVS excluding grouping.
+Alias: $HL7VS-degreeLicenseCertificate = http://terminology.hl7.org/ValueSet/v2-0360
 
 Alias:   $ServiceTypeCS = http://terminology.hl7.org/CodeSystem/service-type
 
@@ -120,8 +125,6 @@ Alias:   $ProgramVS = http://hl7.org/fhir/ValueSet/program
 Alias:   $VerificationCommunicationMethodCS = http://terminology.hl7.org/CodeSystem/verificationresult-communication-method
 Alias:   $VerificationresultCommunicationMethodVS = http://terminology.hl7.org/ValueSet/verificationresult-communication-method
 
-Alias: $HealthcareProviderTaxonomyVS = http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.1066
-Alias: $HL7VS-degreeLicenseCertificate = http://terminology.hl7.org/ValueSet/v2-0360
 
 Alias: $V3AdministrativeGender = http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender
 Alias: $V20066EmploymentStatusCS = http://terminology.hl7.org/CodeSystem/v2-0066

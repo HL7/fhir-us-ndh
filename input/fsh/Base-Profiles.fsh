@@ -98,7 +98,7 @@ Description:    "This profile enables NDH to represent healthcare and community 
 * type MS
 * type from HealthcareServiceTypeVS (extensible)
 * specialty MS
-* specialty from $HealthcareProviderTaxonomyVS (extensible)
+* specialty from HealthcareProviderTaxonomyVS (extensible)
 * location only Reference(NdhLocation)
 * location MS
 * name MS
@@ -367,14 +367,14 @@ Description:    "This profile enables NDH to describe formal affiliations betwee
 * participatingOrganization only Reference (NdhOrganization)
 * network only Reference (NdhNetwork)
 * code from OrganizationAffiliationRoleVS  (extensible)
-//* specialty from $HealthcareProviderTaxonomyVS (extensible)
+//* specialty from HealthcareProviderTaxonomyVS (extensible)
 * specialty ^binding.extension[+].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
 * specialty ^binding.extension[=].extension[+].url = "key"
 * specialty ^binding.extension[=].extension[=].valueId = "NDH-OrganizationAffiliation-specialty"
 * specialty ^binding.extension[=].extension[+].url = "purpose"
 * specialty ^binding.extension[=].extension[=].valueCode = #extensible
 * specialty ^binding.extension[=].extension[+].url = "valueSet"
-* specialty ^binding.extension[=].extension[=].valueCanonical = $HealthcareProviderTaxonomyVS
+* specialty ^binding.extension[=].extension[=].valueCanonical = Canonical(HealthcareProviderTaxonomyVS)
 * specialty ^binding.extension[=].extension[+].url = "documentation"
 * specialty ^binding.extension[=].extension[=].valueMarkdown = "The specialty(ies) of the participating organization in this affiliation."
 * specialty ^binding.extension[=].extension[+].url = "shortDoco"

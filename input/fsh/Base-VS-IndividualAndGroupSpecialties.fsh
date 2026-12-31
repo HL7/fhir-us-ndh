@@ -68,3 +68,16 @@ It intentionally excludes grouping-level and non-individual organization categor
 * compose.exclude[=].filter[=].value = "Transportation Services"
 
 
+// Healthcare Provider Taxonomy Value Set, defined here so as to get the latest version
+Instance: HealthcareProviderTaxonomyVS
+InstanceOf: ValueSet
+Usage: #definition
+Title: "Provider Taxonomy Value Set"
+Description:  """
+This valueset replicates 2.16.840.1.114222.4.11.1066 (NUCC Health Care Provider Taxonomy Code Set)
+"""
+* experimental = false
+* status = #active
+* name = "HealthcareProviderTaxonomyVS"
+* copyright = "National Uniform Claim Committee (NUCC) Copyright 2026 American Medical Association. The National Uniform Claim Committee (NUCC) maintains the Health Insurance Claim Form (1500 Claim Form), the 1500 Health Insurance Claim Form Reference Instruction Manual (NUCC 1500 Instruction Manual) and two NUCC Data Sets, the Health Care Provider Taxonomy Code Set and the Provider Characteristics and Resources code set. As the NUCC Secretariat, the AMA holds the intellectual property on behalf of the NUCC and maintains the copyright of materials developed by the NUCC. For commercial use, including sales and redistribution, a license must be obtained."
+* compose.include.system = $NUCCProviderTaxonomy

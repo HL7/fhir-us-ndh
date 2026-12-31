@@ -12,3 +12,5 @@ moehrke-notes.md
 /plannet/output
 /plannet/reports
 /plannet/examples
+_build.bat
+_build.sh

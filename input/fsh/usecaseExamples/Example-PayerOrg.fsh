@@ -9,7 +9,7 @@ Usage: #example
 * active = true
 * name = "Sample of Medicare Payer"
 * type = $OrgTypeCS#pay "Payer"
-//* extension[qualification][0].extension[code].valueCodeableConcept =   $NUCCProviderTaxonomy#3336C0003X "Community/Retail Pharmacy"
+//* extension[qualification][0].extension[code].valueCodeableConcept =   $NUCCProviderTaxonomyVer#3336C0003X "Community/Retail Pharmacy"
 //* extension[qualification][=].extension[status].valueCode = $CredentialStatusCS#active
 //* alias[0].extension[org-alias-type].valueCodeableConcept = $OrgAliasTypeCS#historical
 //* alias[=].extension[org-alias-period].valuePeriod.start = 2011-05-23

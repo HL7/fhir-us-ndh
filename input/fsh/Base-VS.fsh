@@ -313,9 +313,9 @@ Title: "Specialties, Degrees, Licenses, and Certificates Value Set"
 Description:  "This value set defines specialty, degree, license, and certificate concepts by combining credentialed-care, provider taxonomy, and degree/license/certificate sources."
 * ^experimental = false
 //* codes from valueset SpecialtiesVS 
-//* codes from system $NUCCProviderTaxonomyCS
 * codes from valueset http://terminology.hl7.org/ValueSet/v3-ActCredentialedCareCode
-* codes from valueset $HealthcareProviderTaxonomyVS
+//* codes from system $NUCCProviderTaxonomyCS
+* codes from valueset HealthcareProviderTaxonomyVS
 //* codes from system $V2table0360CS
 * codes from valueset $HL7VS-degreeLicenseCertificate
 //* codes from valueset $V3ActCredentialedCareCodeVS
